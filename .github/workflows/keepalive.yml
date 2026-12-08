@@ -1,0 +1,35 @@
+name: keepalive
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch: {}
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ping all URLs (1 retry)
+        run: |
+          fail=0
+          while IFS= read -r url; do
+            case "$url" in ''|\#*) continue;; esac
+            ok=""
+            for try in 1 2; do
+              code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 \
+                -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) KeepAlive/2.0' "$url" 2>/dev/null || echo 000)
+              echo "$url -> HTTP $code (try $try)"
+              [ "$code" = "200" ] && { ok=1; break; }
+              sleep 5
+            done
+            [ -z "$ok" ] && fail=1
+          done < urls.txt
+          if [ "$fail" != "0" ]; then
+            echo "::error::some URLs are not reachable (200)"
+            exit 1
+          fi
+          echo "all URLs alive"
