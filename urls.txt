@@ -14,3 +14,6 @@ https://xiaoge-blog.wuaze.com/snowflake.html
 https://xiaoge-blog.wuaze.com/shadow.html
 https://xiaoge-blog.wuaze.com/honeycomb.html
 https://xiaoge-blog.wuaze.com/mpemba.html
+https://xiaoge-blog.wuaze.com/rain-petrichor.html
+https://xiaoge-blog.wuaze.com/qrcode-scan.html
+https://xiaoge-blog.wuaze.com/typhoon.html
